@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connect — Alen Varghese</title>
+  <meta name="description" content="Connect with Alen Varghese on LinkedIn and GitHub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-connect">
+
+  <header class="topbar">
+    <a class="topbar__name" href="index.html">Alen Varghese</a>
+    <nav class="topbar__links">
+      <a href="index.html">Home</a>,
+      <a href="index.html#projects">Projects</a>,
+      <a href="connect.html" aria-current="page">Connect</a>
+    </nav>
+  </header>
+
+  <main class="connect">
+    <header class="group is-visible">
+      <p class="eyebrow-l">Connect</p>
+      <h2>let's<br />connect<span class="dot">.</span></h2>
+      <p class="group__lead">Find me on LinkedIn for work and collaboration, or on GitHub for the code behind the projects.</p>
+    </header>
+
+    <section class="bento bento--connect">
+      <a class="card link-card li" href="https://www.linkedin.com/in/alen-varghese-54702b229" target="_blank" rel="noopener">
+        <span class="label">LinkedIn</span>
+        <span class="v">Alen<br />Varghese</span>
+        <span class="desc">linkedin.com/in/alen-varghese-54702b229</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card link-card gh" href="https://github.com/Alen983" target="_blank" rel="noopener">
+        <span class="label">GitHub</span>
+        <span class="v">Alen983</span>
+        <span class="desc">github.com/Alen983</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card link-card np" href="https://www.npmjs.com/~alendev" target="_blank" rel="noopener">
+        <span class="label">npm</span>
+        <span class="v">alendev</span>
+        <span class="desc">npmjs.com/~alendev</span>
+        <span class="arrow">↗</span>
+      </a>
+    </section>
+
+    <a class="back" href="index.html">← Back to portfolio</a>
+  </main>
+
+  <script>
+    document.querySelectorAll(".bento").forEach((b) => {
+      Array.from(b.children).forEach((c, i) => c.style.setProperty("--i", i));
+      requestAnimationFrame(() => b.classList.add("is-visible"));
+    });
+  </script>
+</body>
+</html>
