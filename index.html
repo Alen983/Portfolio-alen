@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -11,9 +11,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
-  <noscript><style>.frame,.bento .card,.group{opacity:1!important;transform:none!important}.bento .c-t h2{clip-path:none!important;transform:none!important}</style></noscript>
+  <script>
+    try { if (!sessionStorage.getItem("seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("loading");
+      setTimeout(function () { document.documentElement.classList.remove("loading", "go"); }, 5000);
+    } } catch (e) {}
+  </script>
+  <noscript><style>.frame,.bento .card,.group,.tl-wrap{opacity:1!important;transform:none!important}.bento .c-t h2,.group h2{clip-path:none!important;transform:none!important}#loader{display:none!important}</style></noscript>
 </head>
 <body>
+
+  <div id="loader" aria-hidden="true">
+    <div class="loader__top"><span>Alen / Portfolio 2026</span><span>Salesforce · Development · Experimentation</span></div>
+    <div class="loader__count"><span id="loaderNum">0</span><i>%</i></div>
+    <div class="loader__bar"><b id="loaderBar"></b></div>
+  </div>
 
   <a class="skip" href="#about">Skip to content</a>
   <div id="progress" aria-hidden="true"></div>
@@ -150,10 +162,30 @@
     <section class="bento bento--a" id="about" data-section="about" data-label="02 — About">
       <div class="card c-t"><h2>about<br />me.</h2></div>
       <div class="card c-d"><p>from configuring to building.</p></div>
-      <div class="card f1"><span class="k">01</span><span class="v">Develop</span></div>
-      <div class="card f2"><span class="k">02</span><span class="v">Commerce</span></div>
-      <div class="card f3"><span class="k">03</span><span class="v">AI &amp; automation</span></div>
-      <div class="card f4"><span class="k">04</span><span class="v">Solution design</span></div>
+      <div class="card f1 tile" tabindex="0"><span class="k">01</span><span class="v">Develop</span>
+        <div class="tile__reveal">
+          <pre class="code" aria-hidden="true"><span>@AuraEnabled</span><span>public void run() {</span><span>  // test it, reuse it</span><span>}</span></pre>
+          <p>Apex, LWC and Flow — built to be tested and reusable.</p>
+        </div>
+      </div>
+      <div class="card f2 tile" tabindex="0"><span class="k">02</span><span class="v">Commerce</span>
+        <div class="tile__reveal">
+          <div class="viz bars" aria-hidden="true"><i style="--h:38%"><b>5%</b></i><i style="--h:68%"><b>10%</b></i><i style="--h:100%"><b>15%</b></i></div>
+          <p>Catalogs, entitlements and tiered bulk discounts.</p>
+        </div>
+      </div>
+      <div class="card f3 tile" tabindex="0"><span class="k">03</span><span class="v">AI &amp; automation</span>
+        <div class="tile__reveal">
+          <div class="viz chat" aria-hidden="true"><span class="chat__q">Route this case?</span><span class="chat__a">Skill match · SLA 4h</span></div>
+          <p>Agentforce agents, prompts and routed workflows.</p>
+        </div>
+      </div>
+      <div class="card f4 tile" tabindex="0"><span class="k">04</span><span class="v">Solution design</span>
+        <div class="tile__reveal">
+          <div class="viz nodes" aria-hidden="true"><i></i><u></u><i></i><u></u><i></i></div>
+          <p>Turning a business problem into a clean, scalable model.</p>
+        </div>
+      </div>
       <div class="card c-x">
         <p>I started with Salesforce admin and grew into <strong>Apex, LWC and Flow</strong>.</p>
         <p>Now I build full solutions — on the platform and beyond it.</p>
@@ -165,26 +197,40 @@
     </section>
 
     <!-- 03 EXPERIENCE -->
-    <section class="bento bento--b" id="experience" data-section="experience" data-label="03 — Experience">
-      <div class="card c-t"><h2>experi<br />ence.</h2></div>
-      <div class="card c-d"><p>associate — salesforce development.</p></div>
-      <div class="card f1"><span class="k">01</span><span class="v">B2B Commerce setup</span></div>
-      <div class="card f2"><span class="k">02</span><span class="v">Peer programming</span></div>
-      <div class="card f3"><span class="k">03</span><span class="v">Client exposure</span></div>
-      <div class="card f4"><span class="k">04</span><span class="v">Deployment support</span></div>
-      <div class="card c-x">
-        <p><strong>Full-time · 2026 — Present</strong></p>
-        <ul class="plain">
-          <li><b>Commerce</b> Storefront setup, catalog and entitlement configuration; guided teammates through setup steps and dependencies.</li>
-          <li><b>Development</b> Peer programming on real implementation patterns.</li>
-          <li><b>Client exposure</b> Worked alongside client-facing teams on delivery workflows.</li>
-          <li><b>Deployment</b> Metadata dependencies, developer org setup, access coordination, order verification.</li>
-          <li><b>Presenting</b> Presented business use cases linking builds to customer value.</li>
-        </ul>
+    <header class="group" id="experience" data-section="experience" data-label="03 — Experience">
+      <p class="eyebrow-l">03 · Experience</p>
+      <h2>experience<span class="dot">.</span></h2>
+      <div class="exp-role"><strong>Associate — Salesforce Development</strong><span>2026 — Present</span><span>Full-time</span></div>
+    </header>
+
+    <section class="tl-wrap" data-section="experience" data-label="03 — Experience">
+      <div class="tl" role="tablist" aria-label="Experience highlights">
+        <div class="tl__fill" aria-hidden="true"></div>
+        <button class="tl__tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button"><span class="tl__dot"></span><span class="tl__n">01</span><span class="tl__t">B2B Commerce implementation</span></button>
+        <button class="tl__tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" type="button"><span class="tl__dot"></span><span class="tl__n">02</span><span class="tl__t">Peer programming</span></button>
+        <button class="tl__tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" type="button"><span class="tl__dot"></span><span class="tl__n">03</span><span class="tl__t">Client exposure</span></button>
+        <button class="tl__tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" type="button"><span class="tl__dot"></span><span class="tl__n">04</span><span class="tl__t">Deployment support</span></button>
+        <button class="tl__tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" type="button"><span class="tl__dot"></span><span class="tl__n">05</span><span class="tl__t">Agentforce development</span></button>
       </div>
-      <div class="card c-m">
-        <div><span class="label">Focus</span><p>Agentforce · B2B Commerce</p></div>
-        <div><span class="label">Type</span><p>Full-time</p></div>
+      <div class="tl__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <div class="tl__lead"><span class="tl__big">01</span><h3>B2B Commerce implementation</h3></div>
+        <div class="tl__body"><p>Took part in storefront setup on a B2B Commerce project: catalog and category structure, buyer-account entitlements and promotions. Explained setup steps and dependencies to teammates and helped keep the configuration aligned.</p><ul class="tl__tags"><li>B2B Commerce</li><li>Entitlements</li><li>Promotions</li><li>Experience Cloud</li></ul></div>
+      </div>
+      <div class="tl__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <div class="tl__lead"><span class="tl__big">02</span><h3>Peer programming</h3></div>
+        <div class="tl__body"><p>Paired with the development team to see how real implementations are structured — component design, Apex patterns and review habits — and brought those practices into my own builds.</p><ul class="tl__tags"><li>Apex</li><li>LWC</li><li>Code review</li></ul></div>
+      </div>
+      <div class="tl__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <div class="tl__lead"><span class="tl__big">03</span><h3>Client exposure</h3></div>
+        <div class="tl__body"><p>Worked alongside client-facing teams to see how delivery runs end to end: requirements, coordination, tracking and handover.</p><ul class="tl__tags"><li>Delivery</li><li>Coordination</li><li>Jira</li></ul></div>
+      </div>
+      <div class="tl__panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+        <div class="tl__lead"><span class="tl__big">04</span><h3>Deployment support</h3></div>
+        <div class="tl__body"><p>Supported deployments: metadata dependencies and package.xml, new developer org setup, access coordination and order verification.</p><ul class="tl__tags"><li>package.xml</li><li>Dev orgs</li><li>Verification</li></ul></div>
+      </div>
+      <div class="tl__panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden>
+        <div class="tl__lead"><span class="tl__big">05</span><h3>Agentforce development</h3></div>
+        <div class="tl__body"><p>Built Agentforce service-agent demonstrations: an FAQ agent with prompt templates and actions, plus case routing with skill-based assignment and SLA escalation.</p><ul class="tl__tags"><li>Agentforce</li><li>Prompt templates</li><li>Flow</li><li>Omni-Channel</li></ul></div>
       </div>
     </section>
 
@@ -196,8 +242,8 @@
     </header>
 
     <!-- SF 01 TransitionBridge -->
-    <section class="bento bento--a" data-section="projects" data-label="04 — TransitionBridge">
-      <div class="card c-t">
+    <section class="bento bento--a has-cs" data-section="projects" data-label="04 — TransitionBridge">
+      <div class="card c-t" data-num="01 / 06">
         <h2>transition<br />bridge.</h2>
         <div class="pstamp" aria-hidden="true"><div class="pstamp__body"><div class="pstamp__in">
           <span class="pstamp__top">Agentforce for Good</span><span class="pstamp__big">DF26</span><span class="pstamp__bot">Champion</span>
@@ -220,11 +266,21 @@
           <a class="btn btn--ghost" href="https://github.com/Alen983/TransitionBridge" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Students with IEPs can lose support in the gap between school and what comes next. Information is scattered and deadlines get missed.</p></div>
+          <div><h5>Approach</h5><p>One Salesforce app for coordinators: intake, referrals, milestones and escalation, with Agentforce actions that spot gaps and draft follow-ups.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Student intake (LWC) → custom objects → invocable Apex actions → Agentforce → case worker</p></div>
+          <div><h5>What was built</h5><p>Built by a team of three: the data model, an intake component and Agentforce-ready Apex actions for gap analysis, deadlines and escalation.</p></div>
+          <div><h5>Outcome</h5><p>Equality Champion special award, Agentforce for Good Hackathon, Dreamforce 2026. Open source under MIT.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- SF 02 Dealer Store -->
-    <section class="bento bento--b" data-section="projects" data-label="04 — Dealer Store">
-      <div class="card c-t"><h2>dealer<br />store.</h2></div>
+    <section class="bento bento--b has-cs" data-section="projects" data-label="04 — Dealer Store">
+      <div class="card c-t" data-num="02 / 06"><h2>dealer<br />store.</h2></div>
       <div class="card c-d"><p>bulk ordering with automatic discounts.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Category catalog</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Buyer entitlements</span></div>
@@ -241,11 +297,21 @@
           <a class="btn btn--ghost" href="https://github.com/Alen983/DealerStore" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Wholesale buyers need different catalog access, and a reason to order in bulk.</p></div>
+          <div><h5>Approach</h5><p>Entitlements decide which categories each buyer account can see, and tiered promotions reward bigger orders automatically.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Experience Cloud storefront → B2B Commerce catalog → entitlements → promotions</p></div>
+          <div><h5>What was built</h5><p>Electronics and Sports categories, three buyer accounts with their own entitlements, and 5%, 10% and 15% tiers by order value.</p></div>
+          <div><h5>Outcome</h5><p>A working proof of concept for account-specific catalogs and automatic bulk discounts.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- SF 03 B2B Commerce Components -->
-    <section class="bento bento--c" data-section="projects" data-label="04 — B2B Commerce Components">
-      <div class="card c-t"><h2>b2b commerce<br />components.</h2></div>
+    <section class="bento bento--c has-cs" data-section="projects" data-label="04 — B2B Commerce Components">
+      <div class="card c-t" data-num="03 / 06"><h2>b2b commerce<br />components.</h2></div>
       <div class="card c-d"><p>drag-and-drop lwcs.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">PO credit</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Order cancellation</span></div>
@@ -263,11 +329,21 @@
           <a class="btn btn--ghost" href="https://github.com/Alen983/Salesforce-b2b-commerce-components" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Dealer purchasing needs, like PO credit, cancellations and recurring orders, are not covered out of the box.</p></div>
+          <div><h5>Approach</h5><p>Reusable drag-and-drop components that admins place in Experience Builder, with no page coding.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Experience Builder → LWC → Apex controllers → Flows → Account and Case data</p></div>
+          <div><h5>What was built</h5><p>Dealer credit summary and checkout validator, order cancellation request with an admin decision component, recurring orders and a contract catalog.</p></div>
+          <div><h5>Outcome</h5><p>An open-source component library with its own documentation website.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- SF 04 Procurement Benefits -->
-    <section class="bento bento--a" data-section="projects" data-label="04 — Procurement Benefits">
-      <div class="card c-t"><h2>procure<br />ment<br />benefits.</h2></div>
+    <section class="bento bento--a has-cs" data-section="projects" data-label="04 — Procurement Benefits">
+      <div class="card c-t" data-num="04 / 06"><h2>procure<br />ment<br />benefits.</h2></div>
       <div class="card c-d"><p>"you've saved $x."</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">LWC dashboard</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Apex controller</span></div>
@@ -281,11 +357,21 @@
         <div><span class="label">Status</span><p>Implementation track</p></div>
         <div><span class="label">Stack</span><p>LWC · Apex · Experience Cloud</p></div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Buyers get bulk discounts but rarely see what those discounts add up to.</p></div>
+          <div><h5>Approach</h5><p>A savings dashboard inside the storefront that turns order data into a clear message: you've saved $X.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Experience Cloud page → LWC → Apex controller → OrderSummary adjustments</p></div>
+          <div><h5>What was built</h5><p>A custom LWC and Apex controller that read order summaries, total the discounts and show savings per order.</p></div>
+          <div><h5>Outcome</h5><p>Presented as a business use case linking the technical build to customer value.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- SF 05 GODMODE -->
-    <section class="bento bento--b" data-section="projects" data-label="04 — GODMODE">
-      <div class="card c-t"><h2>god<br />mode.</h2></div>
+    <section class="bento bento--b has-cs" data-section="projects" data-label="04 — GODMODE">
+      <div class="card c-t" data-num="05 / 06"><h2>god<br />mode.</h2></div>
       <div class="card c-d"><p>a universal salesforce brain.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Org metadata</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Records &amp; documents</span></div>
@@ -299,11 +385,21 @@
         <div><span class="label">Status</span><p>Product concept</p></div>
         <div><span class="label">Stack</span><p>Agentforce · Metadata · Architecture</p></div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Understanding a whole Salesforce org means jumping between metadata, records, documents and many tools.</p></div>
+          <div><h5>Approach</h5><p>A single Agentforce-first assistant instead of a stack of separate AI models, starting as a small working prototype.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Org metadata and records → Agentforce → insights and suggested changes (web and VS Code)</p></div>
+          <div><h5>What was built</h5><p>Product direction and architecture decisions: Agentforce over multiple AIs, web plus VS Code, and distribution options for multiple users.</p></div>
+          <div><h5>Outcome</h5><p>In development, at concept and architecture stage.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- SF 06 Agentforce demos -->
-    <section class="bento bento--c" data-section="projects" data-label="04 — Agentforce Demonstrations">
-      <div class="card c-t"><h2>agentforce<br />demos.</h2></div>
+    <section class="bento bento--c has-cs" data-section="projects" data-label="04 — Agentforce Demonstrations">
+      <div class="card c-t" data-num="06 / 06"><h2>agentforce<br />demos.</h2></div>
       <div class="card c-d"><p>luna &amp; case routing.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Luna FAQ agent</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Prompt templates</span></div>
@@ -317,18 +413,28 @@
         <div><span class="label">Status</span><p>Hands-on demonstrations</p></div>
         <div><span class="label">Stack</span><p>Agentforce · Prompt Templates · Flow · Omni-Channel</p></div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Support teams need fast, accurate answers and cases that reach the right queue within an SLA.</p></div>
+          <div><h5>Approach</h5><p>A service agent for FAQs, and a routing flow that assigns by case type, keywords and skills, with escalation when SLAs slip.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Customer question → Luna agent → intent router → prompt template or Flow → answer or queue</p></div>
+          <div><h5>What was built</h5><p>Luna with an FAQ intent router, document-based answers, actions and a subagent; case routing with 4h, 24h and 48h SLAs, email notifications and breach escalation.</p></div>
+          <div><h5>Outcome</h5><p>Demonstrated as use cases and used for Agentforce Service Agents superbadge work.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- 04 PROJECTS — group header: Other -->
-    <header class="group" id="other-projects" data-section="projects" data-label="04 — Other projects">
+    <header class="group" id="other-projects" data-section="projects" data-label="04 — Beyond Salesforce">
       <p class="eyebrow-l">04 · Part two</p>
-      <h2>other<br />projects<span class="dot">.</span></h2>
-      <p class="group__lead">Developer tooling, AI and web products beyond the Salesforce platform.</p>
+      <h2>beyond<br />salesforce<span class="dot">.</span></h2>
+      <p class="group__lead">Developer tooling, AI and web products — experiments beyond the Salesforce platform.</p>
     </header>
 
     <!-- Other 01 PipelineMedic -->
-    <section class="bento bento--a" data-section="projects" data-label="04 — PipelineMedic">
-      <div class="card c-t"><h2>pipeline<br />medic.</h2></div>
+    <section class="bento bento--a has-cs" data-section="projects" data-label="04 — PipelineMedic">
+      <div class="card c-t" data-num="01 / 03"><h2>pipeline<br />medic.</h2></div>
       <div class="card c-d"><p>red pipeline in. reviewable fix out.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Reads failing logs</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Reproduces the failure</span></div>
@@ -346,11 +452,21 @@
           <a class="btn btn--ghost" href="https://github.com/Alen983/PipeLineMedic" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>A red pipeline stalls the team while someone digs through logs to find what broke.</p></div>
+          <div><h5>Approach</h5><p>An agent that investigates the failure, makes the smallest safe fix on a branch and hands a reviewable merge request to a human.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Failed pipeline → GitLab Duo flow → reproduce and classify → fix branch → merge request with evidence report</p></div>
+          <div><h5>What was built</h5><p>The investigation flow and its guardrails: it never merges, approves its own work, edits tests to go green or runs deploys.</p></div>
+          <div><h5>Outcome</h5><p>A hackathon project under MIT, with a live website.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- Other 02 genesis-env -->
-    <section class="bento bento--b" data-section="projects" data-label="04 — genesis-env">
-      <div class="card c-t"><h2>genesis<br />env.</h2></div>
+    <section class="bento bento--b has-cs" data-section="projects" data-label="04 — genesis-env">
+      <div class="card c-t" data-num="02 / 03"><h2>genesis<br />env.</h2></div>
       <div class="card c-d"><p>environment setup, interactive.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">npm package</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Interactive CLI</span></div>
@@ -368,11 +484,21 @@
           <a class="btn btn--ghost" href="https://www.npmjs.com/package/genesis-env" target="_blank" rel="noopener">npm ↗</a>
         </div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Setting up environment variables is repetitive and easy to get wrong.</p></div>
+          <div><h5>Approach</h5><p>An interactive command-line walkthrough that guides developers through setup.</p></div>
+          <div><h5>Architecture</h5><p class="arch">CLI prompts → environment configuration → project setup</p></div>
+          <div><h5>What was built</h5><p>An npm package (v1.3.1) published under the alendev identity, plus a terminal-inspired documentation site in Next.js and TypeScript.</p></div>
+          <div><h5>Outcome</h5><p>Published on npm and in use as a developer utility.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- Other 03 NexusLead -->
-    <section class="bento bento--c" data-section="projects" data-label="04 — NexusLead">
-      <div class="card c-t"><h2>nexus<br />lead.</h2></div>
+    <section class="bento bento--c has-cs" data-section="projects" data-label="04 — NexusLead">
+      <div class="card c-t" data-num="03 / 03"><h2>nexus<br />lead.</h2></div>
       <div class="card c-d"><p>lead management, simplified.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Next.js app</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">MongoDB MVP</span></div>
@@ -386,6 +512,16 @@
         <div><span class="label">Status</span><p>MVP in progress</p></div>
         <div><span class="label">Stack</span><p>Next.js · MongoDB</p></div>
       </div>
+      <details class="card c-cs">
+        <summary><span>Case study</span><i aria-hidden="true">+</i></summary>
+        <div class="cs">
+          <div><h5>Problem</h5><p>Leads get scattered across inboxes and spreadsheets, and follow-ups slip.</p></div>
+          <div><h5>Approach</h5><p>A focused lead management app, with MongoDB as the simple backend for the first MVP.</p></div>
+          <div><h5>Architecture</h5><p class="arch">Next.js app → API routes → MongoDB</p></div>
+          <div><h5>What was built</h5><p>The MVP: capturing leads and moving them through a pipeline.</p></div>
+          <div><h5>Outcome</h5><p>In development.</p></div>
+        </div>
+      </details>
     </section>
 
     <!-- 05 SKILLS -->
