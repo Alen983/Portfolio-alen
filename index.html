@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
   <title>Alen Varghese — Salesforce Developer</title>
   <meta name="description" content="Salesforce Developer specialising in Agentforce and B2B Commerce. Platform Developer I certified." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,13 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.frame,.bento .card,.group{opacity:1!important;transform:none!important}.bento .c-t h2{clip-path:none!important;transform:none!important}</style></noscript>
 </head>
 <body>
+
+  <a class="skip" href="#about">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
 
   <!-- Top bar -->
   <header class="topbar">
     <a class="topbar__name" href="#home">Alen Varghese</a>
-    <nav class="topbar__links">
+    <nav class="topbar__links" aria-label="Primary">
       <a href="#home" aria-current="page">Home</a>
       <a href="connect.html">Connect</a>
     </nav>
@@ -37,8 +42,10 @@
     </ul>
   </nav>
 
+  <button class="totop" type="button" aria-label="Back to top">↑</button>
+
   <!-- =====================================================
-       01 HOME — sticky headline + curved scrolling carousel
+       01 HOME — sticky headline + clickable curved carousel
        ===================================================== -->
   <section class="home" id="home">
 
@@ -49,6 +56,12 @@
           Salesforce is where I start, not where I stop.
           Building across the stack and beyond.
         </p>
+
+        <div class="stage__stickers" aria-hidden="true">
+          <span class="ring" data-text="Open to collaboration • Alen Varghese • 2026"></span>
+          <span class="sticker">alen</span>
+          <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
       </div>
 
       <div class="stage__meta">
@@ -67,10 +80,11 @@
       </div>
     </aside>
 
-    <main class="column">
+    <div class="column">
 
-      <article class="frame frame--dark frame--halftone" data-section="home" data-label="01 — Intro">
+      <a class="frame frame--dark frame--halftone" href="#about" data-section="home" data-label="01 — Intro">
         <span class="frame__num">01</span>
+        <span class="ring ring--corner" data-text="Hello • I'm Alen • Salesforce Developer" aria-hidden="true"></span>
         <div class="frame__body">
           <p class="eyebrow">Home</p>
           <h2 class="frame__title">Hello,<br />I'm Alen.</h2>
@@ -80,11 +94,13 @@
             clean, scalable platform solutions with Apex, LWC and Flow.
           </p>
           <div class="badge"><span class="badge__dot"></span>Salesforce Certified Platform Developer I</div>
+          <span class="frame__cta">More about me <i>→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="frame" data-section="home" data-label="02 — Focus">
+      <a class="frame" href="#skills" data-section="home" data-label="02 — Focus">
         <span class="frame__num">02</span>
+        <span class="sticker sticker--corner" aria-hidden="true">alen</span>
         <div class="frame__body">
           <p class="eyebrow">Specialisation</p>
           <h2 class="frame__title">Agentforce.<br />B2B Commerce.<br />Apex &amp; LWC.</h2>
@@ -96,42 +112,55 @@
           <ul class="tags">
             <li>Apex</li><li>LWC</li><li>SOQL</li><li>Flow</li><li>Agentforce</li><li>Experience Cloud</li>
           </ul>
+          <span class="frame__cta">See the toolbox <i>→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="frame frame--dark" data-section="home" data-label="03 — Certified">
+      <a class="frame frame--dark" href="#certifications" data-section="home" data-label="03 — Certified">
         <span class="frame__num">03</span>
+        <div class="pstamp pstamp--corner" aria-hidden="true"><div class="pstamp__body"><div class="pstamp__in">
+          <span class="pstamp__top">Salesforce</span><span class="pstamp__big">PD-1</span><span class="pstamp__bot">Certified 2026</span>
+        </div></div></div>
         <div class="frame__body">
           <p class="eyebrow">Certified</p>
           <h2 class="frame__title">Platform<br />Developer I.</h2>
           <div class="stats">
             <div><span class="stats__n">PD-1</span><span class="stats__l">Passed · Nov 2026</span></div>
-            <div><span class="stats__n">134</span><span class="stats__l">Trailhead badges</span></div>
+            <div><span class="stats__n"><span class="count" data-count="134">134</span></span><span class="stats__l">Trailhead badges</span></div>
           </div>
           <p>Currently working towards Platform Developer II and the architect path.</p>
+          <span class="frame__cta">Certifications <i>→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="frame frame--light-grid" data-section="home" data-label="04 — Recognition">
+      <a class="frame frame--light-grid" href="#awards" data-section="home" data-label="04 — Recognition">
         <span class="frame__num">04</span>
+        <span class="ring ring--corner" data-text="Equality Champion • Dreamforce 2026" aria-hidden="true"></span>
         <div class="frame__body">
           <p class="eyebrow">Recognition</p>
           <h2 class="frame__title">Equality<br />Champion.</h2>
           <p class="lead">Salesforce Special Award — Agentforce for Good Hackathon, Dreamforce 2026.</p>
           <p>For <em>TransitionBridge</em>, a respectful Agentforce-assisted transition platform.</p>
-          <a class="scroll-cue" href="#about">Scroll to explore ↓</a>
+          <span class="frame__cta">View the award <i>→</i></span>
         </div>
-      </article>
+      </a>
 
-    </main>
+    </div>
   </section>
 
   <!-- =====================================================
-       BENTO SECTIONS
+       BENTO SECTIONS (paper-on-black)
        Card slots: c-t title · c-d descriptor · f1-f4 features
                    c-x text · c-m meta strip
        ===================================================== -->
-  <div class="editorial">
+  <main class="editorial" id="main">
+
+    <div class="marquee marquee--red" aria-hidden="true">
+      <div class="marquee__rot"><div class="marquee__track">
+        <div class="marquee__group"><span>Salesforce</span><i class="sep"></i><span>Agentforce</span><i class="sep"></i><span>B2B Commerce</span><i class="sep"></i><span>Apex</span><i class="sep"></i><span>LWC</span><i class="sep"></i><span>Next.js</span><i class="sep"></i><span>Open to collaboration</span><i class="sep"></i></div>
+        <div class="marquee__group"><span>Salesforce</span><i class="sep"></i><span>Agentforce</span><i class="sep"></i><span>B2B Commerce</span><i class="sep"></i><span>Apex</span><i class="sep"></i><span>LWC</span><i class="sep"></i><span>Next.js</span><i class="sep"></i><span>Open to collaboration</span><i class="sep"></i></div>
+      </div></div>
+    </div>
 
     <!-- 02 ABOUT -->
     <section class="bento bento--a" id="about" data-section="about" data-label="02 — About">
@@ -184,7 +213,12 @@
 
     <!-- SF 01 TransitionBridge -->
     <section class="bento bento--a" data-section="projects" data-label="04 — TransitionBridge">
-      <div class="card c-t"><h2>transition<br />bridge.</h2></div>
+      <div class="card c-t">
+        <h2>transition<br />bridge.</h2>
+        <div class="pstamp" aria-hidden="true"><div class="pstamp__body"><div class="pstamp__in">
+          <span class="pstamp__top">Agentforce for Good</span><span class="pstamp__big">DF26</span><span class="pstamp__bot">Champion</span>
+        </div></div></div>
+      </div>
       <div class="card c-d"><p>education → adult services → employment.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Student intake &amp; IEP goals</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Referrals &amp; deadlines</span></div>
@@ -301,6 +335,13 @@
       </div>
     </section>
 
+    <div class="marquee marquee--paper marquee--rev" aria-hidden="true">
+      <div class="marquee__rot"><div class="marquee__track">
+        <div class="marquee__group"><span>Beyond Salesforce</span><i class="sep"></i><span>Developer tools</span><i class="sep"></i><span>AI agents</span><i class="sep"></i><span>CI/CD</span><i class="sep"></i><span>npm</span><i class="sep"></i><span>Next.js</span><i class="sep"></i></div>
+        <div class="marquee__group"><span>Beyond Salesforce</span><i class="sep"></i><span>Developer tools</span><i class="sep"></i><span>AI agents</span><i class="sep"></i><span>CI/CD</span><i class="sep"></i><span>npm</span><i class="sep"></i><span>Next.js</span><i class="sep"></i></div>
+      </div></div>
+    </div>
+
     <!-- 04 PROJECTS — group header: Other -->
     <header class="group" id="other-projects" data-section="projects" data-label="04 — Other projects">
       <p class="eyebrow-l">04 · Part two</p>
@@ -389,7 +430,12 @@
 
     <!-- 06 CERTIFICATIONS & LEARNING -->
     <section class="bento bento--c" id="certifications" data-section="certifications" data-label="06 — Learning">
-      <div class="card c-t"><h2>certs &amp;<br />learning.</h2></div>
+      <div class="card c-t">
+        <h2>certs &amp;<br />learning.</h2>
+        <div class="pstamp" aria-hidden="true"><div class="pstamp__body"><div class="pstamp__in">
+          <span class="pstamp__top">Salesforce</span><span class="pstamp__big">PD-1</span><span class="pstamp__bot">Certified 2026</span>
+        </div></div></div>
+      </div>
       <div class="card c-d"><p>pd-1 certified.</p></div>
       <div class="card f1 f--text"><h4>Certified</h4><p>Salesforce Platform Developer I — November 2026</p></div>
       <div class="card f2 f--text"><h4>Trailhead</h4><p>134 badges across admin, Apex, developer and Lightning paths</p></div>
@@ -406,7 +452,12 @@
 
     <!-- 07 AWARDS -->
     <section class="bento bento--b" id="awards" data-section="awards" data-label="07 — Awards">
-      <div class="card c-t"><h2>equality<br />champion.</h2></div>
+      <div class="card c-t">
+        <h2>equality<br />champion.</h2>
+        <div class="pstamp" aria-hidden="true"><div class="pstamp__body"><div class="pstamp__in">
+          <span class="pstamp__top">Dreamforce</span><span class="pstamp__big">2026</span><span class="pstamp__bot">Special Award</span>
+        </div></div></div>
+      </div>
       <div class="card c-d"><p>agentforce for good · dreamforce 2026.</p></div>
       <div class="card f1"><span class="k">01</span><span class="v">Salesforce Special Award</span></div>
       <div class="card f2"><span class="k">02</span><span class="v">Agentforce for Good</span></div>
@@ -425,12 +476,17 @@
       </div>
     </section>
 
+    <div class="marquee marquee--red marquee--rev" aria-hidden="true">
+      <div class="marquee__rot"><div class="marquee__track">
+        <div class="marquee__group"><span>Let's build something</span><i class="sep"></i><span>Say hello</span><i class="sep"></i><span>Open to collaboration</span><i class="sep"></i><span>Alen Varghese</span><i class="sep"></i></div>
+        <div class="marquee__group"><span>Let's build something</span><i class="sep"></i><span>Say hello</span><i class="sep"></i><span>Open to collaboration</span><i class="sep"></i><span>Alen Varghese</span><i class="sep"></i></div>
+      </div></div>
+    </div>
+
     <!-- 08 CONTACT -->
     <section class="bento bento--thanks" id="contact" data-section="contact" data-label="08 — Contact">
       <div class="card c-t"><h2>thank<br />you.</h2></div>
-      <div class="card c-d">
-        <p>let's collaborate.</p>
-      </div>
+      <div class="card c-d"><p>let's collaborate.</p></div>
       <a class="card link-card l1" href="https://www.linkedin.com/in/alen-varghese-54702b229/" target="_blank" rel="noopener">
         <span class="label">LinkedIn</span><span class="v">Alen Varghese</span><span class="arrow">↗</span>
       </a>
@@ -446,10 +502,11 @@
       <div class="card c-m">
         <div><span class="label">Availability</span><p>Open to collaboration</p></div>
         <div><span class="label">© 2026</span><p>Alen Varghese</p></div>
+        <span class="eq eq--paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
     </section>
 
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

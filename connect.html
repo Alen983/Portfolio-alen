@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
   <title>Connect — Alen Varghese</title>
   <meta name="description" content="Connect with Alen Varghese on LinkedIn and GitHub." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,16 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.bento .card,.group{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="page-connect">
 
+  <a class="skip" href="#links">Skip to links</a>
+  <div id="progress" aria-hidden="true"></div>
+
   <header class="topbar">
     <a class="topbar__name" href="index.html">Alen Varghese</a>
-    <nav class="topbar__links">
+    <nav class="topbar__links" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="connect.html" aria-current="page">Connect</a>
     </nav>
   </header>
+
+  <button class="totop" type="button" aria-label="Back to top">↑</button>
 
   <main class="connect">
     <header class="group is-visible">
@@ -28,12 +35,13 @@
       <p class="group__lead">Find me on LinkedIn for work and collaboration, or on GitHub for the code behind the projects.</p>
     </header>
 
-    <section class="bento bento--connect">
+    <section class="bento bento--connect" id="links">
       <a class="card link-card li" href="https://www.linkedin.com/in/alen-varghese-54702b229" target="_blank" rel="noopener">
         <span class="label">LinkedIn</span>
         <span class="v">Alen<br />Varghese</span>
         <span class="desc">linkedin.com/in/alen-varghese-54702b229</span>
         <span class="arrow">↗</span>
+        <span class="ring" data-text="Say hello • Open to collaboration" aria-hidden="true"></span>
       </a>
       <a class="card link-card gh" href="https://github.com/Alen983" target="_blank" rel="noopener">
         <span class="label">GitHub</span>
@@ -52,11 +60,6 @@
     <a class="back" href="index.html">← Back to portfolio</a>
   </main>
 
-  <script>
-    document.querySelectorAll(".bento").forEach((b) => {
-      Array.from(b.children).forEach((c, i) => c.style.setProperty("--i", i));
-      requestAnimationFrame(() => b.classList.add("is-visible"));
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
