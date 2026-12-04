@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alen Varghese — Salesforce Developer</title>
+  <meta name="description" content="Salesforce Developer specialising in Agentforce and B2B Commerce. Platform Developer I certified." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="topbar__name" href="#home">Alen Varghese</a>
+    <nav class="topbar__links">
+      <a href="#about">Info</a>,
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Fixed right index -->
+  <nav class="index" aria-label="Sections">
+    <span class="label">Index</span>
+    <ul>
+      <li><a href="#home"           data-target="home">01 Home</a></li>
+      <li><a href="#about"          data-target="about">02 About</a></li>
+      <li><a href="#experience"     data-target="experience">03 Experience</a></li>
+      <li><a href="#projects"       data-target="projects">04 Projects</a></li>
+      <li><a href="#skills"         data-target="skills">05 Skills</a></li>
+      <li><a href="#certifications" data-target="certifications">06 Learning</a></li>
+      <li><a href="#awards"         data-target="awards">07 Awards</a></li>
+      <li><a href="#contact"        data-target="contact">08 Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- =====================================================
+       01 HOME — sticky headline + curved scrolling carousel
+       ===================================================== -->
+  <section class="home" id="home">
+
+    <aside class="stage">
+      <div class="stage__hero">
+        <h1 class="stage__title">Salesforce<br />Developer</h1>
+        <p class="stage__sub">
+          Building Agentforce and B2B Commerce solutions with
+          more to discover beneath the platform.
+        </p>
+      </div>
+
+      <div class="stage__meta">
+        <div>
+          <span class="label">Now showing</span>
+          <span class="value" id="currentSection">01 — Intro</span>
+        </div>
+        <div>
+          <span class="label">Certified</span>
+          <span class="value">Platform Developer I</span>
+        </div>
+        <div>
+          <span class="label">Status</span>
+          <span class="value">Open to collaboration</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="column">
+
+      <article class="frame frame--dark frame--halftone" data-section="home" data-label="01 — Intro">
+        <span class="frame__num">01</span>
+        <div class="frame__body">
+          <p class="eyebrow">Home</p>
+          <h2 class="frame__title">Hello,<br />I'm Alen.</h2>
+          <p class="lead">
+            Salesforce Developer focused on <strong>Agentforce</strong> and
+            <strong>B2B Commerce</strong> — turning business problems into
+            clean, scalable platform solutions with Apex, LWC and Flow.
+          </p>
+          <div class="badge"><span class="badge__dot"></span>Salesforce Certified Platform Developer I</div>
+        </div>
+      </article>
+
+      <article class="frame" data-section="home" data-label="02 — Focus">
+        <span class="frame__num">02</span>
+        <div class="frame__body">
+          <p class="eyebrow">Specialisation</p>
+          <h2 class="frame__title">Agentforce.<br />B2B Commerce.<br />Apex &amp; LWC.</h2>
+          <p>
+            From hackathon-winning case management to commerce procurement
+            tooling and AI service agents — I build on the Salesforce platform
+            end to end.
+          </p>
+          <ul class="tags">
+            <li>Apex</li><li>LWC</li><li>SOQL</li><li>Flow</li><li>Agentforce</li><li>Experience Cloud</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="frame frame--dark" data-section="home" data-label="03 — Certified">
+        <span class="frame__num">03</span>
+        <div class="frame__body">
+          <p class="eyebrow">Certified</p>
+          <h2 class="frame__title">Platform<br />Developer I.</h2>
+          <div class="stats">
+            <div><span class="stats__n">PD-1</span><span class="stats__l">Passed · Nov 2026</span></div>
+            <div><span class="stats__n">134</span><span class="stats__l">Trailhead badges</span></div>
+          </div>
+          <p>Currently working towards Platform Developer II and the architect path.</p>
+        </div>
+      </article>
+
+      <article class="frame frame--light-grid" data-section="home" data-label="04 — Recognition">
+        <span class="frame__num">04</span>
+        <div class="frame__body">
+          <p class="eyebrow">Recognition</p>
+          <h2 class="frame__title">Equality<br />Champion.</h2>
+          <p class="lead">Salesforce Special Award — Agentforce for Good Hackathon, Dreamforce 2026.</p>
+          <p>For <em>TransitionBridge</em>, a respectful Agentforce-assisted transition platform.</p>
+          <a class="scroll-cue" href="#about">Scroll to explore ↓</a>
+        </div>
+      </article>
+
+    </main>
+  </section>
+
+  <!-- =====================================================
+       BENTO SECTIONS
+       Card slots: c-t title · c-d descriptor · f1-f4 features
+                   c-x text · c-m meta strip
+       ===================================================== -->
+  <div class="editorial">
+
+    <!-- 02 ABOUT -->
+    <section class="bento bento--a" id="about" data-section="about" data-label="02 — About">
+      <div class="card c-t"><h2>about<br />me.</h2></div>
+      <div class="card c-d"><p>from configuring to building.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Develop</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Commerce</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">AI &amp; automation</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Solution design</span></div>
+      <div class="card c-x">
+        <p>My Salesforce journey began with the platform fundamentals — administration, security and Trailhead — and grew into hands-on development with Apex, Lightning Web Components, SOQL and Flow.</p>
+        <p>Along the way I moved from asking <em>"how do I configure this?"</em> to <em>"how do I build a complete solution people can benefit from?"</em> — from a hackathon-winning case management platform to commerce tooling and Agentforce agents.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Interests</span><p>B2B Commerce, Agentforce automation and thoughtful solution design</p></div>
+        <div><span class="label">Direction</span><p>Deeper technical expertise and the Salesforce architect path</p></div>
+      </div>
+    </section>
+
+    <!-- 03 EXPERIENCE -->
+    <section class="bento bento--b" id="experience" data-section="experience" data-label="03 — Experience">
+      <div class="card c-t"><h2>experi<br />ence.</h2></div>
+      <div class="card c-d"><p>associate — salesforce development.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">B2B Commerce setup</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Peer programming</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Client exposure</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Deployment support</span></div>
+      <div class="card c-x">
+        <p><strong>Full-time · 2026 — Present</strong></p>
+        <ul class="plain">
+          <li><b>Commerce</b> Storefront setup, catalog and entitlement configuration; guided teammates through setup steps and dependencies.</li>
+          <li><b>Development</b> Peer programming on real implementation patterns.</li>
+          <li><b>Client exposure</b> Worked alongside client-facing teams on delivery workflows.</li>
+          <li><b>Deployment</b> Metadata dependencies, developer org setup, access coordination, order verification.</li>
+          <li><b>Presenting</b> Presented business use cases linking builds to customer value.</li>
+        </ul>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Focus</span><p>Agentforce · B2B Commerce</p></div>
+        <div><span class="label">Type</span><p>Full-time</p></div>
+      </div>
+    </section>
+
+    <!-- 04 PROJECTS — group header: Salesforce -->
+    <header class="group" id="projects" data-section="projects" data-label="04 — Salesforce projects">
+      <p class="eyebrow-l">04 · Part one</p>
+      <h2>salesforce<br />projects<span class="dot">.</span></h2>
+      <p class="group__lead">Six builds on the Salesforce platform — an award-winning prototype, commerce components, proofs of concept, a product concept and Agentforce demonstrations.</p>
+    </header>
+
+    <!-- SF 01 TransitionBridge -->
+    <section class="bento bento--a" data-section="projects" data-label="04 — TransitionBridge">
+      <div class="card c-t"><h2>transition<br />bridge.</h2></div>
+      <div class="card c-d"><p>education → adult services → employment.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Student intake &amp; IEP goals</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Referrals &amp; deadlines</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Gap identification</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Agentforce actions</span></div>
+      <div class="card c-x">
+        <p>A Salesforce application that helps schools and transition coordinators guide students — especially those with IEPs — from school to adult services, benefits and community programs.</p>
+        <p>Case workers track students, manage referrals and deadlines, and escalate risks, while Agentforce actions flag gaps and draft next steps. Designed around a respectful bridge metaphor — no stereotypes, no pity imagery.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Award-winning prototype</p></div>
+        <div><span class="label">Stack</span><p>Apex · LWC · Agentforce · Sales &amp; Service Cloud</p></div>
+        <div class="links">
+          <a class="btn" href="https://alen983.github.io/TransitionBridgeWebsite/" target="_blank" rel="noopener">Live site ↗</a>
+          <a class="btn btn--ghost" href="https://github.com/Alen983/TransitionBridge" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SF 02 Dealer Store -->
+    <section class="bento bento--b" data-section="projects" data-label="04 — Dealer Store">
+      <div class="card c-t"><h2>dealer<br />store.</h2></div>
+      <div class="card c-d"><p>bulk ordering with automatic discounts.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Category catalog</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Buyer entitlements</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">5% · 10% · 15% tiers</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Experience Cloud</span></div>
+      <div class="card c-x">
+        <p>A wholesale dealer procurement portal on B2B Commerce and Experience Cloud. Products are organised into Electronics and Sports categories, and buyer-account entitlements control who sees what — electronics, sports, or both.</p>
+        <p>Tiered promotions apply automatically by order value, rewarding larger bulk orders.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>B2B Commerce proof of concept</p></div>
+        <div><span class="label">Stack</span><p>B2B Commerce · Experience Cloud · Promotions</p></div>
+        <div class="links">
+          <a class="btn btn--ghost" href="https://github.com/Alen983/DealerStore" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SF 03 B2B Commerce Components -->
+    <section class="bento bento--c" data-section="projects" data-label="04 — B2B Commerce Components">
+      <div class="card c-t"><h2>b2b commerce<br />components.</h2></div>
+      <div class="card c-d"><p>drag-and-drop lwcs.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">PO credit</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Order cancellation</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Recurring orders</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Contract catalog</span></div>
+      <div class="card c-x">
+        <p>A library of Lightning Web Components for B2B Commerce Experience Cloud sites, built for dealer purchasing.</p>
+        <p>Dealer credit summary and checkout validation, buyer-side order cancellation requests with an admin approve/reject component, recurring orders and contract buying — all placed from Experience Builder with no custom page coding.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Open source</p></div>
+        <div><span class="label">Stack</span><p>LWC · Apex · Flow · Experience Builder</p></div>
+        <div class="links">
+          <a class="btn" href="https://alen983.github.io/Salesforce-b2b-commerce-components-website/" target="_blank" rel="noopener">Live site ↗</a>
+          <a class="btn btn--ghost" href="https://github.com/Alen983/Salesforce-b2b-commerce-components" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SF 04 Procurement Benefits -->
+    <section class="bento bento--a" data-section="projects" data-label="04 — Procurement Benefits">
+      <div class="card c-t"><h2>procure<br />ment<br />benefits.</h2></div>
+      <div class="card c-d"><p>"you've saved $x."</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">LWC dashboard</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Apex controller</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">OrderSummary savings</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Order cancellation</span></div>
+      <div class="card c-x">
+        <p>A customer-facing savings dashboard for the Dealer Store. A custom Lightning Web Component backed by an Apex controller reads order summary data, calculates discounts and shows buyers exactly how much they have saved on bulk procurement.</p>
+        <p>Built to connect technical implementation with clear business value, and presented as a use case.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Implementation track</p></div>
+        <div><span class="label">Stack</span><p>LWC · Apex · Experience Cloud</p></div>
+      </div>
+    </section>
+
+    <!-- SF 05 GODMODE -->
+    <section class="bento bento--b" data-section="projects" data-label="04 — GODMODE">
+      <div class="card c-t"><h2>god<br />mode.</h2></div>
+      <div class="card c-d"><p>a universal salesforce brain.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Org metadata</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Records &amp; documents</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Agentforce-first</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Web + VS Code</span></div>
+      <div class="card c-x">
+        <p>An AI analyst that understands an org's metadata, records, documents and object relationships to surface insights and suggest improvements.</p>
+        <p>Designed Agentforce-first to avoid unnecessary AI sprawl, for web and VS Code, starting with a small working prototype and aiming at reusable distribution for multiple users.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Product concept</p></div>
+        <div><span class="label">Stack</span><p>Agentforce · Metadata · Architecture</p></div>
+      </div>
+    </section>
+
+    <!-- SF 06 Agentforce demos -->
+    <section class="bento bento--c" data-section="projects" data-label="04 — Agentforce Demonstrations">
+      <div class="card c-t"><h2>agentforce<br />demos.</h2></div>
+      <div class="card c-d"><p>luna &amp; case routing.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Luna FAQ agent</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Prompt templates</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Skill-based routing</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">SLA &amp; escalation</span></div>
+      <div class="card c-x">
+        <p><strong>Luna</strong> is a service agent with an FAQ intent router, document-based answers through prompt templates, agent actions, subagents and Flow integration.</p>
+        <p><strong>Case Creation &amp; Routing</strong> uses case type and keywords to route to the right queue by skill, with priority SLAs (4h / 24h / 48h), email notifications and breach escalation.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Hands-on demonstrations</p></div>
+        <div><span class="label">Stack</span><p>Agentforce · Prompt Templates · Flow · Omni-Channel</p></div>
+      </div>
+    </section>
+
+    <!-- 04 PROJECTS — group header: Other -->
+    <header class="group" id="other-projects" data-section="projects" data-label="04 — Other projects">
+      <p class="eyebrow-l">04 · Part two</p>
+      <h2>other<br />projects<span class="dot">.</span></h2>
+      <p class="group__lead">Developer tooling, AI and web products beyond the Salesforce platform.</p>
+    </header>
+
+    <!-- Other 01 PipelineMedic -->
+    <section class="bento bento--a" data-section="projects" data-label="04 — PipelineMedic">
+      <div class="card c-t"><h2>pipeline<br />medic.</h2></div>
+      <div class="card c-d"><p>red pipeline in. reviewable fix out.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Reads failing logs</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Reproduces the failure</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Fix on a branch</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Evidence report</span></div>
+      <div class="card c-x">
+        <p>An AI-powered tool that analyses failed CI/CD pipelines and generates reviewable fixes. When a pipeline goes red, it investigates, classifies the failure, makes the smallest fix on a branch and opens a merge request with an evidence report.</p>
+        <p>Then it stops. You review and merge — it never merges, approves its own work or runs deploys. Built for the GitLab Transcend Hackathon as a GitLab Duo flow.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Hackathon project · MIT</p></div>
+        <div><span class="label">Stack</span><p>GitLab Duo · CI/CD · AI agents</p></div>
+        <div class="links">
+          <a class="btn" href="https://alen983.github.io/PipeLineMedic-Website/" target="_blank" rel="noopener">Live site ↗</a>
+          <a class="btn btn--ghost" href="https://github.com/Alen983/PipeLineMedic" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other 02 genesis-env -->
+    <section class="bento bento--b" data-section="projects" data-label="04 — genesis-env">
+      <div class="card c-t"><h2>genesis<br />env.</h2></div>
+      <div class="card c-d"><p>environment setup, interactive.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">npm package</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Interactive CLI</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">v1.3.1 on npm</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Docs website</span></div>
+      <div class="card c-x">
+        <p>An npm package for interactive environment-variable setup for developers, published under the <strong>alendev</strong> identity and now at v1.3.1.</p>
+        <p>It ships with a terminal-inspired documentation website built with Next.js, TypeScript and Tailwind CSS.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>Published · v1.3.1</p></div>
+        <div><span class="label">Stack</span><p>Node.js · npm · Next.js · TypeScript</p></div>
+        <div class="links">
+          <a class="btn" href="https://alen983.github.io/genesisenv-Website/" target="_blank" rel="noopener">Live site ↗</a>
+          <a class="btn btn--ghost" href="https://www.npmjs.com/package/genesis-env" target="_blank" rel="noopener">npm ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other 03 NexusLead -->
+    <section class="bento bento--c" data-section="projects" data-label="04 — NexusLead">
+      <div class="card c-t"><h2>nexus<br />lead.</h2></div>
+      <div class="card c-d"><p>lead management, simplified.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Next.js app</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">MongoDB MVP</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Lead pipeline</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">In development</span></div>
+      <div class="card c-x">
+        <p>A lead management project built with Next.js, with MongoDB as the backend for the initial MVP.</p>
+        <p>Focused on capturing, tracking and moving leads through a pipeline, with room to grow beyond the first release.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Status</span><p>MVP in progress</p></div>
+        <div><span class="label">Stack</span><p>Next.js · MongoDB</p></div>
+      </div>
+    </section>
+
+    <!-- 05 SKILLS -->
+    <section class="bento bento--a" id="skills" data-section="skills" data-label="05 — Skills">
+      <div class="card c-t"><h2>tech<br />skills.</h2></div>
+      <div class="card c-d"><p>the toolbox.</p></div>
+      <div class="card f1 f--text"><h4>Development</h4><p>Apex · Triggers · Async Apex · LWC · SOQL · SOSL · Apex tests</p></div>
+      <div class="card f2 f--text"><h4>Automation &amp; AI</h4><p>Flow · Agentforce · Prompt templates · Agent actions · Omni-Channel</p></div>
+      <div class="card f3 f--text"><h4>Clouds</h4><p>B2B Commerce · Experience Cloud · Sales Cloud · Service Cloud</p></div>
+      <div class="card f4 f--text"><h4>Integration &amp; security</h4><p>REST APIs · OAuth 2.0 · SAML SSO · MFA · CSP</p></div>
+      <div class="card c-x">
+        <p>Strong in Apex and Lightning Web Components, with a growing focus on AI agents and commerce. Comfortable with the full delivery loop: data modeling, build, debug, test and deploy.</p>
+        <p>Beyond Salesforce: Next.js, TypeScript, Node.js, MongoDB and CI/CD tooling.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Architecture &amp; delivery</span><p>MVC · Multitenancy · Data modeling · Deployment · Debugging</p></div>
+      </div>
+    </section>
+
+    <!-- 06 CERTIFICATIONS & LEARNING -->
+    <section class="bento bento--c" id="certifications" data-section="certifications" data-label="06 — Learning">
+      <div class="card c-t"><h2>certs &amp;<br />learning.</h2></div>
+      <div class="card c-d"><p>pd-1 certified.</p></div>
+      <div class="card f1 f--text"><h4>Certified</h4><p>Salesforce Platform Developer I — November 2026</p></div>
+      <div class="card f2 f--text"><h4>Trailhead</h4><p>134 badges across admin, Apex, developer and Lightning paths</p></div>
+      <div class="card f3 f--text"><h4>Agentblazer</h4><p>Agentforce &amp; AI modules, incl. threat modeling for AI agents</p></div>
+      <div class="card f4 f--text"><h4>Superbadge</h4><p>Agentforce Service Agents</p></div>
+      <div class="card c-x">
+        <p>Learning follows one pattern: understand the concept, understand why it works, see how Salesforce implements it, then apply it in a real org.</p>
+        <p>Currently studying architect fundamentals while preparing for Platform Developer II.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Next</span><p>Platform Developer II, then deeper architecture credentials</p></div>
+      </div>
+    </section>
+
+    <!-- 07 AWARDS -->
+    <section class="bento bento--b" id="awards" data-section="awards" data-label="07 — Awards">
+      <div class="card c-t"><h2>equality<br />champion.</h2></div>
+      <div class="card c-d"><p>agentforce for good · dreamforce 2026.</p></div>
+      <div class="card f1"><span class="k">01</span><span class="v">Salesforce Special Award</span></div>
+      <div class="card f2"><span class="k">02</span><span class="v">Agentforce for Good</span></div>
+      <div class="card f3"><span class="k">03</span><span class="v">Dreamforce 2026</span></div>
+      <div class="card f4"><span class="k">04</span><span class="v">Team of three</span></div>
+      <div class="card c-x">
+        <p>Awarded the Salesforce Special Award — <strong>Equality Champion</strong> — at the Agentforce for Good Hackathon during Dreamforce 2026.</p>
+        <p>The recognition was for <em>TransitionBridge</em>, an Agentforce-assisted platform helping students with disabilities navigate the path from school to adult services and employment. The project is open source under the MIT license.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Project</span><p>TransitionBridge</p></div>
+        <div><span class="label">Team</span><p>Three members</p></div>
+        <div class="links">
+          <a class="btn btn--ghost" href="https://github.com/Alen983/TransitionBridge" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 CONTACT -->
+    <section class="bento bento--thanks" id="contact" data-section="contact" data-label="08 — Contact">
+      <div class="card c-t"><h2>thank<br />you.</h2></div>
+      <div class="card c-d">
+        <p>let's collaborate.</p>
+      </div>
+      <a class="card link-card l1" href="https://www.linkedin.com/in/alen-varghese-54702b229/" target="_blank" rel="noopener">
+        <span class="label">LinkedIn</span><span class="v">Alen Varghese</span><span class="arrow">↗</span>
+      </a>
+      <a class="card link-card l2" href="https://github.com/Alen983" target="_blank" rel="noopener">
+        <span class="label">GitHub</span><span class="v">Alen983</span><span class="arrow">↗</span>
+      </a>
+      <a class="card link-card l3" href="https://www.npmjs.com/~alendev" target="_blank" rel="noopener">
+        <span class="label">npm</span><span class="v">alendev</span><span class="arrow">↗</span>
+      </a>
+      <div class="card c-x">
+        <p>Open to conversations about Salesforce development, Agentforce, B2B Commerce and interesting problems worth solving.</p>
+      </div>
+      <div class="card c-m">
+        <div><span class="label">Availability</span><p>Open to collaboration</p></div>
+        <div><span class="label">© 2026</span><p>Alen Varghese</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
