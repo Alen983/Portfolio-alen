@@ -13,33 +13,6 @@
   const progress = document.getElementById("progress");
   const toTop = $(".totop")[0];
 
-  /* ---------- spinning text rings (SVG, built from data-text) ---------- */
-  let ringId = 0;
-  const DEFAULT_RING = "Alen Varghese • Salesforce Developer • 2026";
-
-  function buildRing(el, text) {
-    const id = "ringpath" + ++ringId;
-    let t = text.toUpperCase() + " • ";
-    while (t.length < 30) t += text.toUpperCase() + " • ";
-    el.innerHTML =
-      '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' +
-      `<defs><path id="${id}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>` +
-      `<text><textPath href="#${id}" textLength="486" lengthAdjust="spacing">${t}</textPath></text>` +
-      '<g class="ring__star"><path d="M100 80v40M80 100h40M86 86l28 28M114 86l-28 28"/></g>' +
-      "</svg>";
-  }
-
-  // auto-add a ring to every title card that has no stamp
-  $(".c-t").forEach((c) => {
-    if (c.querySelector(".pstamp") || c.querySelector(".ring")) return;
-    const r = document.createElement("span");
-    r.className = "ring";
-    r.dataset.text = c.dataset.ring || DEFAULT_RING;
-    r.setAttribute("aria-hidden", "true");
-    c.appendChild(r);
-  });
-  $(".ring[data-text]").forEach((r) => buildRing(r, r.dataset.text));
-
   /* ---------- pointer spotlight + tilt ---------- */
   $(".card").forEach((c) => {
     const s = document.createElement("span");
