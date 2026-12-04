@@ -55,6 +55,15 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar a { pointer-events: auto; }
 .topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topbar__links {
+  position: absolute;
+  left: 50%;
+  top: var(--pad);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+}
+.topbar__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Fixed index ---------- */
 .index {
