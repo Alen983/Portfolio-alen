@@ -263,6 +263,19 @@
     });
   }
 
+  /* ---------- content slowly fades away as it leaves the top ---------- */
+  const fadeEls = $(".editorial .card, .editorial .group");
+  function fadeOut() {
+    const zone = innerHeight * 0.42, top = 64;
+    fadeEls.forEach((el) => {
+      const b = el.getBoundingClientRect().bottom;
+      const o = b >= top + zone ? 1 : Math.round(Math.max(0, (b - top) / zone) * 100) / 100;
+      if (el._o === o) return;
+      el._o = o;
+      el.style.filter = o < 1 ? "opacity(" + o + ")" : "";
+      el.style.scale = o < 1 && !reduce ? String(0.95 + 0.05 * o) : "";
+    });
+  }
   /* ---------- progress + to-top ---------- */
   function updateChrome() {
     const max = root.scrollHeight - innerHeight;
@@ -275,7 +288,7 @@
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { updateActive(); warp(); updateChrome(); stepFromScroll(); ticking = false; });
+    requestAnimationFrame(() => { updateActive(); warp(); updateChrome(); stepFromScroll(); fadeOut(); ticking = false; });
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);

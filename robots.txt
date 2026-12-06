@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alen983.github.io/Portfolio-alen/sitemap.xml
