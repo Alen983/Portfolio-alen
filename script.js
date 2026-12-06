@@ -128,7 +128,7 @@
       if (!e.isIntersecting) return;
       const t = e.target;
       tileObs.unobserve(t);
-      setTimeout(() => { if (!t.classList.contains("is-closed")) t.classList.add("is-open"); }, 350 + tiles.indexOf(t) * 550);
+      setTimeout(() => { if (!t.classList.contains("is-closed")) t.classList.add("is-open"); }, 350 + Array.from(t.parentElement.children).filter((c) => c.classList.contains("tile")).indexOf(t) * 450);
     });
   }, { threshold: 0.7 });
   tiles.forEach((t) => tileObs.observe(t));

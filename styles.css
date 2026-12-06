@@ -905,3 +905,9 @@ html.has-cursor .cursor.is-hidden { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .cs > div, .tl__hint i { animation: none; }
 }
+
+/* project feature cards: short note revealed on scroll */
+.tile.tile--note { min-height: 0; }
+.tile--note .tile__reveal { position: static; inset: auto; padding: 0; margin: auto 0 14px; justify-content: flex-start; }
+.tile--note .tile__reveal p { font-size: 13px; line-height: 1.4; }
+.tile--note .k { margin-bottom: 18px; }
