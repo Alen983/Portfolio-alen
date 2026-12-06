@@ -71,7 +71,7 @@
         if (el.matches(".frame")) text = "Explore";
         else if (el.matches("summary")) text = "Open";
         else if (el.matches("[role=tab]")) text = "View";
-        else if (el.matches(".link-card")) text = "Open";
+        else if (el.matches(".link-card, .rcpt")) text = "Open";
         else text = "";
       }
       text ? setCursor("is-link", text) : setCursor("is-hover");
@@ -261,6 +261,53 @@
       const d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
       f.style.transform = `translateY(${visible ? 0 : 40}px) rotateX(${d * -6}deg) scale(${1 - Math.abs(d) * 0.04})`;
     });
+  }
+
+  /* ---------- project receipts carousel ---------- */
+  const rc = document.getElementById("rcTrack");
+  if (rc) {
+    const items = Array.from(rc.children);
+    const count = document.getElementById("rcCount");
+    const step = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : rc.clientWidth * 0.8);
+    const update = () => {
+      const i = Math.min(items.length - 1, Math.max(0, Math.round(rc.scrollLeft / step())));
+      if (count) count.textContent = String(i + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+    };
+    rc.addEventListener("scroll", update, { passive: true });
+    let pending = null, pendingT = 0;
+    const by = (d) => {
+      const cur = pending !== null ? pending : Math.round(rc.scrollLeft / step());
+      pending = Math.min(items.length - 1, Math.max(0, cur + d));
+      clearTimeout(pendingT); pendingT = setTimeout(() => { pending = null; }, 700);
+      rc.scrollTo({ left: pending * step(), behavior: reduce ? "auto" : "smooth" });
+    };
+    const prev = document.getElementById("rcPrev"), next = document.getElementById("rcNext");
+    if (prev) prev.addEventListener("click", () => by(-1));
+    if (next) next.addEventListener("click", () => by(1));
+    // mouse drag
+    let down = false, moved = false, suppress = false, sx = 0, sl = 0;
+    rc.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = rc.scrollLeft; });
+    addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 6) { moved = true; rc.classList.add("is-drag"); }
+      if (moved) rc.scrollLeft = sl - dx;
+    });
+    const end = () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        suppress = true; setTimeout(() => { suppress = false; }, 80);
+        rc.classList.remove("is-drag");
+        const i = Math.round(rc.scrollLeft / step());
+        rc.scrollTo({ left: i * step(), behavior: reduce ? "auto" : "smooth" });
+      }
+    };
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
+    rc.addEventListener("dragstart", (e) => e.preventDefault());
+    rc.addEventListener("click", (e) => { if (suppress) { e.preventDefault(); e.stopPropagation(); } }, true);
+    update();
   }
 
   /* ---------- content slowly fades away as it leaves the top ---------- */

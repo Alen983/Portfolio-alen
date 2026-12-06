@@ -110,7 +110,7 @@
       setTimeout(function () { document.documentElement.classList.remove("loading", "go"); }, 5000);
     } } catch (e) {}
   </script>
-  <noscript><style>.frame,.bento .card,.group,.tl-wrap,.pi-list li{opacity:1!important;transform:none!important}.bento .c-t h2,.group h2{clip-path:none!important;transform:none!important}#loader{display:none!important}</style></noscript>
+  <noscript><style>.frame,.bento .card,.group,.tl-wrap,.rc__item{opacity:1!important;transform:none!important}.bento .c-t h2,.group h2{clip-path:none!important;transform:none!important}#loader{display:none!important}</style></noscript>
 </head>
 <body>
 
@@ -339,18 +339,107 @@
     </header>
 
     <section class="proj-index" data-section="projects" data-label="04 — Projects">
-      <ol class="pi-list">
-        <li><a class="pi" href="projects.html#transitionbridge"><span class="pi__n">01</span><span class="pi__t">TransitionBridge</span><span class="pi__d">a bridge for every transition.</span><span class="pi__tag">Salesforce</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#dealer-store"><span class="pi__n">02</span><span class="pi__t">Dealer Store</span><span class="pi__d">bulk ordering with automatic discounts.</span><span class="pi__tag">Salesforce</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#b2b-commerce-components"><span class="pi__n">03</span><span class="pi__t">B2B Commerce Components</span><span class="pi__d">drag-and-drop lwcs.</span><span class="pi__tag">Salesforce</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#procurement-benefits"><span class="pi__n">04</span><span class="pi__t">Procurement Benefits</span><span class="pi__d">“you’ve saved $x.”</span><span class="pi__tag">Salesforce</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#godmode"><span class="pi__n">05</span><span class="pi__t">GODMODE</span><span class="pi__d">a universal salesforce brain.</span><span class="pi__tag">Salesforce</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#agentforce-demos"><span class="pi__n">06</span><span class="pi__t">Agentforce Demonstrations</span><span class="pi__d">luna & case routing.</span><span class="pi__tag">Salesforce</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#pipelinemedic"><span class="pi__n">07</span><span class="pi__t">PipelineMedic</span><span class="pi__d">red pipeline in. reviewable fix out.</span><span class="pi__tag">Beyond</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#genesis-env"><span class="pi__n">08</span><span class="pi__t">genesis-env</span><span class="pi__d">environment setup, interactive.</span><span class="pi__tag">Beyond</span><i aria-hidden="true">→</i></a></li>
-        <li><a class="pi" href="projects.html#nexuslead"><span class="pi__n">09</span><span class="pi__t">NexusLead</span><span class="pi__d">lead management, simplified.</span><span class="pi__tag">Beyond</span><i aria-hidden="true">→</i></a></li>
-      </ol>
-      <a class="btn" href="projects.html">View all projects <span aria-hidden="true">→</span></a>
+      <div class="rc" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <ul class="rc__track" id="rcTrack">
+        <li class="rc__item"><a class="rcpt" href="projects.html#transitionbridge" aria-label="TransitionBridge — open case study">
+          <span class="rcpt__top"><b>No. 01</b><em>Salesforce</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">TransitionBridge</h3>
+          <p class="rcpt__d">a bridge for every transition.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Salesforce</dd></div><div><dt>Status</dt><dd>Award-winning prototype</dd></div><div><dt>Stack</dt><dd>Apex · LWC · Agentforce</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#dealer-store" aria-label="Dealer Store — open case study">
+          <span class="rcpt__top"><b>No. 02</b><em>Salesforce</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">Dealer Store</h3>
+          <p class="rcpt__d">bulk ordering with automatic discounts.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Salesforce</dd></div><div><dt>Status</dt><dd>B2B Commerce proof of concept</dd></div><div><dt>Stack</dt><dd>B2B Commerce · Experience Cloud</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#b2b-commerce-components" aria-label="B2B Commerce Components — open case study">
+          <span class="rcpt__top"><b>No. 03</b><em>Salesforce</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">B2B Commerce Components</h3>
+          <p class="rcpt__d">drag-and-drop lwcs.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Salesforce</dd></div><div><dt>Status</dt><dd>Open source</dd></div><div><dt>Stack</dt><dd>LWC · Apex · Flow</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#procurement-benefits" aria-label="Procurement Benefits — open case study">
+          <span class="rcpt__top"><b>No. 04</b><em>Salesforce</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">Procurement Benefits</h3>
+          <p class="rcpt__d">“you’ve saved $x.”</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Salesforce</dd></div><div><dt>Status</dt><dd>Implementation track</dd></div><div><dt>Stack</dt><dd>LWC · Apex</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#godmode" aria-label="GODMODE — open case study">
+          <span class="rcpt__top"><b>No. 05</b><em>Salesforce</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">GODMODE</h3>
+          <p class="rcpt__d">a universal salesforce brain.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Salesforce</dd></div><div><dt>Status</dt><dd>Product concept</dd></div><div><dt>Stack</dt><dd>Agentforce · Metadata</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#agentforce-demos" aria-label="Agentforce Demonstrations — open case study">
+          <span class="rcpt__top"><b>No. 06</b><em>Salesforce</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">Agentforce Demonstrations</h3>
+          <p class="rcpt__d">luna &amp; case routing.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Salesforce</dd></div><div><dt>Status</dt><dd>Hands-on demos</dd></div><div><dt>Stack</dt><dd>Agentforce · Flow</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#pipelinemedic" aria-label="PipelineMedic — open case study">
+          <span class="rcpt__top"><b>No. 07</b><em>Beyond</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">PipelineMedic</h3>
+          <p class="rcpt__d">red pipeline in. reviewable fix out.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Beyond Salesforce</dd></div><div><dt>Status</dt><dd>Hackathon project</dd></div><div><dt>Stack</dt><dd>GitLab Duo · CI/CD</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#genesis-env" aria-label="genesis-env — open case study">
+          <span class="rcpt__top"><b>No. 08</b><em>Beyond</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">genesis-env</h3>
+          <p class="rcpt__d">environment setup, interactive.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Beyond Salesforce</dd></div><div><dt>Status</dt><dd>Published · v1.3.1</dd></div><div><dt>Stack</dt><dd>Node.js · npm</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        <li class="rc__item"><a class="rcpt" href="projects.html#nexuslead" aria-label="NexusLead — open case study">
+          <span class="rcpt__top"><b>No. 09</b><em>Beyond</em></span>
+          <span class="rcpt__dash"></span>
+          <h3 class="rcpt__t">NexusLead</h3>
+          <p class="rcpt__d">lead management, simplified.</p>
+          <span class="rcpt__dash"></span>
+          <dl class="rcpt__rows"><div><dt>Type</dt><dd>Beyond Salesforce</dd></div><div><dt>Status</dt><dd>MVP in progress</dd></div><div><dt>Stack</dt><dd>Next.js · MongoDB</dd></div></dl>
+          <span class="rcpt__bar" aria-hidden="true"></span>
+          <span class="rcpt__cta">Open case study <i aria-hidden="true">→</i></span>
+        </a></li>
+        </ul>
+        <div class="rc__ctrl">
+          <button class="rc__btn" type="button" id="rcPrev" aria-label="Previous project">←</button>
+          <span class="rc__count" id="rcCount" aria-live="polite">01 / 09</span>
+          <button class="rc__btn" type="button" id="rcNext" aria-label="Next project">→</button>
+          <span class="rc__hint">Drag or scroll sideways</span>
+          <a class="btn" href="projects.html">View all projects <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </section>
 
     <!-- 05 SKILLS -->
