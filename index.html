@@ -437,7 +437,12 @@
 
     <!-- Other 01 PipelineMedic -->
     <section class="bento bento--a has-cs" data-section="projects" data-label="04 — PipelineMedic">
-      <div class="card c-t" data-num="01 / 03"><h2>pipeline<br />medic.</h2></div>
+      <div class="card c-t" data-num="01 / 03">
+        <h2>pipeline<br />medic.</h2>
+        <div class="pstamp" aria-hidden="true"><div class="pstamp__body"><div class="pstamp__in">
+          <span class="pstamp__top">Life After Code</span><span class="pstamp__big">LAC</span><span class="pstamp__bot">Hackathon</span>
+        </div></div></div>
+      </div>
       <div class="card c-d"><p>red pipeline in. reviewable fix out.</p></div>
       <div class="card f1 tile tile--note"><span class="k">01</span><div class="tile__reveal"><pre class="code" aria-hidden="true"><span>ERROR: build failed</span><span>  at test_checkout</span><span>exit code 1</span></pre><p>Investigates why the pipeline went red and classifies the failure.</p></div><span class="v">Reads failing logs</span></div>
       <div class="card f2 tile tile--note"><span class="k">02</span><div class="tile__reveal"><pre class="code" aria-hidden="true"><span>$ npm test</span><span>✗ 1 failing</span><span>reproduced</span></pre><p>Reproduces it first, so the fix targets the real cause.</p></div><span class="v">Reproduces the failure</span></div>
