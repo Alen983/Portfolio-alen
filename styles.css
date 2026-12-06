@@ -874,3 +874,34 @@ html.has-cursor .cursor.is-hidden { opacity: 0; }
 @media (hover: none) {
   .tile::after { opacity: .8; }
 }
+
+/* ============ SCROLL-DRIVEN REVEALS ============ */
+.tile.is-closed .tile__reveal { opacity: 0; transform: translateY(12px); }
+.tile.is-closed::after { transform: none; opacity: .5; }
+
+.cs > div { animation: csIn .6s var(--ease) both; }
+.cs > div:nth-child(2) { animation-delay: .1s; }
+.cs > div:nth-child(3) { animation-delay: .2s; }
+.cs > div:nth-child(4) { animation-delay: .3s; }
+.cs > div:nth-child(5) { animation-delay: .4s; }
+@keyframes csIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.tl__hint {
+  margin: 22px 0 0; display: none; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2, #a8a59b);
+}
+.tl__hint i { font-style: normal; color: var(--red); animation: bob 1.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(5px); } }
+
+@supports (overflow: clip) {
+  @media (min-height: 640px) {
+    .editorial { overflow: clip; }
+    .tl-wrap { height: 360vh; }
+    .tl-stick { position: sticky; top: 84px; }
+    .tl__hint { display: flex; }
+  }
+  @media (min-height: 640px) and (max-width: 900px) { .tl-stick { top: 66px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs > div, .tl__hint i { animation: none; }
+}

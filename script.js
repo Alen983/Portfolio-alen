@@ -109,50 +109,100 @@
     });
   }
 
-  /* ---------- About tiles: tap / keyboard to reveal ---------- */
+  /* ---------- About tiles: auto-reveal on scroll, hover / tap to toggle ---------- */
   const tiles = $(".tile");
+  const toggleTile = (t) => {
+    const showing = t.classList.contains("is-open") || (finePointer && t.matches(":hover") && !t.classList.contains("is-closed"));
+    if (showing) { t.classList.remove("is-open"); t.classList.add("is-closed"); }
+    else { t.classList.remove("is-closed"); t.classList.add("is-open"); }
+  };
   tiles.forEach((t) => {
-    t.addEventListener("click", () => {
-      if (finePointer) return; // hover handles it
-      tiles.forEach((o) => o !== t && o.classList.remove("is-open"));
-      t.classList.toggle("is-open");
-    });
+    t.addEventListener("click", () => toggleTile(t));
+    t.addEventListener("mouseleave", () => t.classList.remove("is-closed"));
     t.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t.classList.toggle("is-open"); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTile(t); }
     });
   });
+  const tileObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const t = e.target;
+      tileObs.unobserve(t);
+      setTimeout(() => { if (!t.classList.contains("is-closed")) t.classList.add("is-open"); }, 350 + tiles.indexOf(t) * 550);
+    });
+  }, { threshold: 0.7 });
+  tiles.forEach((t) => tileObs.observe(t));
 
-  /* ---------- Experience timeline (tabs) ---------- */
+  /* ---------- Experience timeline: scroll-driven + tabs ---------- */
+  let stepFromScroll = () => {};
   const tl = $(".tl")[0];
   if (tl) {
+    const wrap = $(".tl-wrap")[0];
+    const stick = $(".tl-stick")[0];
     const tabs = $("[role=tab]", tl);
     const panels = $(".tl__panel");
+    let current = 0;
+    let lockUntil = 0;
+
     const select = (i, focus) => {
-      tabs.forEach((t, j) => {
-        const on = j === i;
+      current = i;
+      tabs.forEach((t, k) => {
+        const on = k === i;
         t.setAttribute("aria-selected", on);
         t.tabIndex = on ? 0 : -1;
-        panels[j].hidden = !on;
+        panels[k].hidden = !on;
       });
       tl.style.setProperty("--sel", i);
-      if (focus) tabs[i].focus();
+      if (focus) tabs[i].focus({ preventScroll: true });
     };
+
+    const isSticky = () => stick && getComputedStyle(stick).position === "sticky";
+    const geometry = () => {
+      const r = wrap.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(stick).top) || 0;
+      return { r, top, range: r.height - stick.offsetHeight };
+    };
+
+    stepFromScroll = () => {
+      if (!isSticky() || performance.now() < lockUntil) return;
+      const { r, top, range } = geometry();
+      if (range <= 0) return;
+      const p = Math.min(1, Math.max(0, (top - r.top) / range));
+      const i = Math.min(tabs.length - 1, Math.floor(p * tabs.length));
+      if (i !== current) select(i);
+    };
+
+    const goToStep = (i, focus) => {
+      select(i, focus);
+      if (!isSticky()) return;
+      const { r, top, range } = geometry();
+      lockUntil = performance.now() + 900;
+      scrollTo({ top: scrollY + r.top - top + ((i + 0.5) / tabs.length) * range, behavior: reduce ? "auto" : "smooth" });
+    };
+
     tabs.forEach((t, i) => {
-      t.addEventListener("click", () => {
-        select(i);
-        if (!desktop()) panels[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
-      });
+      t.addEventListener("click", () => goToStep(i));
       t.addEventListener("keydown", (e) => {
         let n = null;
         if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % tabs.length;
         if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
         if (e.key === "Home") n = 0;
         if (e.key === "End") n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); select(n, true); }
+        if (n !== null) { e.preventDefault(); goToStep(n, true); }
       });
     });
     select(0);
   }
+
+  /* ---------- case studies: open automatically when reached ---------- */
+  const csObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      csObs.unobserve(e.target);
+      e.target.open = true;
+    });
+  }, { rootMargin: "0px 0px -14% 0px", threshold: 0.9 });
+  $(".c-cs").forEach((d) => csObs.observe(d));
 
   /* ---------- count-up ---------- */
   function countUp(el) {
@@ -225,7 +275,7 @@
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { updateActive(); warp(); updateChrome(); ticking = false; });
+    requestAnimationFrame(() => { updateActive(); warp(); updateChrome(); stepFromScroll(); ticking = false; });
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
