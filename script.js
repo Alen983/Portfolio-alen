@@ -7,7 +7,7 @@
 
   const frames = $(".home .frame");
   const bentos = $(".bento");
-  const reveals = $(".group, .tl-wrap");
+  const reveals = $(".group, .tl-wrap, .proj-index");
   const marked = $("[data-section]");
   const indexLinks = $(".index a");
   const label = document.getElementById("currentSection");
